@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Next Future Coin</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <section id="authScreen" class="screen auth-screen">
+    <div class="auth-shell crystal">
+      <div class="brand"><div class="logo">N</div><div><h1>Next Future Coin</h1><p>Mining Network</p></div></div>
+      <div id="authMsg" class="notice hidden"></div>
+      <form id="loginForm">
+        <div class="eyebrow">WELCOME BACK</div><h2>Sign in</h2>
+        <label>Email<input id="loginEmail" type="email" autocomplete="email" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="action primary" type="submit">Continue</button>
+        <button class="text-btn" type="button" id="toSignup">Create a new account</button>
+      </form>
+      <form id="signupForm" class="hidden">
+        <div class="eyebrow">JOIN THE NETWORK</div><h2>Create account</h2>
+        <label>Username<input id="signupUsername" maxlength="40" required></label>
+        <label>Email<input id="signupEmail" type="email" autocomplete="email" required></label>
+        <label>Password<input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label>Referral code <span class="dim">optional</span><input id="signupReferral" maxlength="40"></label>
+        <button class="action primary" type="submit">Create account</button>
+        <button class="text-btn" type="button" id="toLogin">Back to sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="appScreen" class="screen hidden">
+    <header class="appbar crystal">
+      <div class="brand"><div class="logo small">N</div><div><h1>Next Future Coin</h1><p>Secure mining dashboard</p></div></div>
+      <div class="account"><span id="roleBadge" class="pill">USER</span><span id="userName"></span><button id="logout" class="icon-btn" title="Logout">↗</button></div>
+    </header>
+
+    <main class="container">
+      <div id="appMsg" class="notice hidden"></div>
+
+      <nav class="tabs crystal">
+        <button class="tab active" data-tab="home">Overview</button>
+        <button class="tab" data-tab="mine">Mining</button>
+        <button class="tab" data-tab="wallet">Wallet</button>
+        <button class="tab" data-tab="activity">Activity</button>
+        <button class="tab hidden" id="adminTab" data-tab="admin">Admin</button>
+      </nav>
+
+      <section id="tab-home" class="tab-page">
+        <div class="hero crystal">
+          <div><span class="eyebrow">NETWORK STATUS</span><h2>Mine smarter. Track everything.</h2><p>Database-backed mining with a fixed rate of <b>4 NFC per completed 24-hour session.</b></p></div>
+          <div class="orb"><span>4</span><small>NFC / DAY</small></div>
+        </div>
+        <div class="stats">
+          <div class="stat crystal"><span>Balance</span><strong id="balance">0.0000</strong><small>NFC</small></div>
+          <div class="stat crystal"><span>Daily rate</span><strong id="dailyRate">4.0000</strong><small>NFC / day</small></div>
+          <div class="stat crystal"><span>Hash rate</span><strong id="hashRate">0.1667</strong><small>NFC / hour</small></div>
+          <div class="stat crystal"><span>Referrals</span><strong id="referrals">0</strong><small>direct</small></div>
+        </div>
+        <div class="two">
+          <article class="card crystal"><div class="section-head"><h3>Mining status</h3><span id="homeMineBadge" class="pill muted-pill">IDLE</span></div><div class="big-status" id="homeMineText">Ready to start</div><p id="homeMineTime" class="dim">No active 24-hour session.</p><button class="action primary" data-jump="mine">Open mining</button></article>
+          <article class="card crystal"><div class="section-head"><h3>Your referral</h3></div><p class="dim">Invite users with your personal code.</p><div class="copybox"><b id="refCode">—</b><button id="copyRef" class="action small">Copy</button></div></article>
+        </div>
+      </section>
+
+      <section id="tab-mine" class="tab-page hidden">
+        <div class="page-title"><span class="eyebrow">MINING</span><h2>24-hour mining session</h2><p>All reward calculations are enforced by Supabase.</p></div>
+        <article class="mine-card crystal">
+          <div class="mine-visual"><div class="ring"><div class="core">N</div></div><span id="mineBadge" class="pill muted-pill">IDLE</span></div>
+          <div class="mine-info"><h3 id="mineStatus">No active session</h3><div id="mineTimer" class="timer">—</div><p>Reward: <b>4.0000 NFC</b> after a full 24 hours.</p><div class="progress"><i id="progress"></i></div><div class="mine-actions"><button id="startMine" class="action primary">Start mining</button><button id="claimMine" class="action success hidden">Claim 4 NFC</button></div></div>
+        </article>
+      </section>
+
+      <section id="tab-wallet" class="tab-page hidden">
+        <div class="page-title"><span class="eyebrow">WALLET</span><h2>Send NFC</h2><p>Transfer balance to another registered wallet.</p></div>
+        <article class="card crystal">
+          <form id="transferForm" class="form-grid">
+            <label>Recipient wallet<input id="recipientWallet" required placeholder="NFC wallet address"></label>
+            <label>Amount<input id="transferAmount" type="number" min="0.0001" step="0.0001" required placeholder="0.0000"></label>
+            <button class="action primary" type="submit">Send NFC</button>
+          </form>
+          <div class="wallet-line"><span>Available balance</span><b><span id="walletBalance">0.0000</span> NFC</b></div>
+        </article>
+      </section>
+
+      <section id="tab-activity" class="tab-page hidden">
+        <div class="page-title"><span class="eyebrow">LEDGER</span><h2>Transaction history</h2><p>Latest account activity.</p></div>
+        <article class="card crystal table-wrap"><table><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="transactions"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></article>
+      </section>
+
+      <section id="tab-admin" class="tab-page hidden">
+        <div class="page-title"><span class="eyebrow">ADMIN CONSOLE</span><h2>Network controls</h2><p>Manage balances, announcements and users.</p></div>
+        <article class="card crystal">
+          <div class="admin-tools">
+            <input id="adminWallet" placeholder="User wallet">
+            <input id="adminAmount" type="number" min="0.0001" step="0.0001" placeholder="Amount">
+            <button id="creditBtn" class="action success">Credit</button><button id="debitBtn" class="action danger">Debit</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>User</th><th>Wallet</th><th>Balance</th><th>Role</th></tr></thead><tbody id="users"></tbody></table></div>
+        </article>
+        <article class="card crystal">
+          <div class="section-head"><h3>Announcement</h3></div>
+          <input id="announcementTitle" placeholder="Title"><textarea id="announcementText" placeholder="Message"></textarea>
+          <button id="saveAnnouncement" class="action primary">Save announcement</button>
+        </article>
+      </section>
+    </main>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
